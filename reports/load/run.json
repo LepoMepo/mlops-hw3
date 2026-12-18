@@ -1,0 +1,25 @@
+{
+  "started_at": "2026-12-18T19:11:51.568514+00:00",
+  "config": "baseline",
+  "top_k": 4,
+  "rerank_pool": 8,
+  "candidate_rerank_weight": 0.25,
+  "model": "inkling-2-mini:26b-a5b-iq4_NL",
+  "model_options": {
+    "name": "inkling-2-mini:26b-a5b-iq4_NL",
+    "temperature": 0,
+    "reasoning_effort": "none",
+    "tool_tokens": 512,
+    "answer_tokens": 1024
+  },
+  "levels": [
+    1,
+    4
+  ],
+  "requests_per_level": 10,
+  "questions": {
+    "account": "Какой у нас тариф?",
+    "status": "Есть ли у нас сейчас сбой загрузки?",
+    "knowledge": "Какой максимальный размер файла на тарифе Team?"
+  }
+}

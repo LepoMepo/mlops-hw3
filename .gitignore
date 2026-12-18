@@ -1,0 +1,9 @@
+.env
+.venv/
+.*-cache/
+.knowledge-index/
+*.sqlite3*
+.chat-traces.jsonl
+__pycache__/
+.pytest_cache/
+reports/local/

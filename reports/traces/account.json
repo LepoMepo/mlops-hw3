@@ -1,0 +1,72 @@
+{
+  "question": "Какой у нас тариф?",
+  "text": "Aurora",
+  "account": {
+    "tenant_id": "aurora",
+    "name": "Aurora",
+    "plan": "Team",
+    "region": "eu",
+    "storage_used_gib": 480,
+    "storage_limit_gib": 500
+  },
+  "trace": {
+    "request_id": "3bc136582af94064b8d3b4f0740bd0c8",
+    "started_at": "2026-12-18T19:28:25.101078+00:00",
+    "path": "/chat/stream",
+    "config": "baseline",
+    "top_k": 4,
+    "state": "completed",
+    "status_code": 200,
+    "tools": [
+      "get_account",
+      "recall_memory"
+    ],
+    "sources": [],
+    "session_id": "3bc136582af94064b8d3b4f0740bd0c8",
+    "tenant_id": "aurora",
+    "user_id": "alice",
+    "replayed": false,
+    "spans": [
+      {
+        "name": "model",
+        "offset_ms": 23.99,
+        "stage": "tools",
+        "model": "inkling-2-mini:26b-a5b-iq4_NL",
+        "call_count": 1,
+        "state": "completed",
+        "duration_ms": 7550.436
+      },
+      {
+        "name": "get_account",
+        "offset_ms": 7584.976,
+        "result": {
+          "name": "Aurora",
+          "plan": "Team",
+          "region": "eu",
+          "storage_used_gib": 480,
+          "storage_limit_gib": 500
+        },
+        "state": "completed",
+        "duration_ms": 2.723
+      },
+      {
+        "name": "recall_memory",
+        "offset_ms": 7587.747,
+        "facts": 1,
+        "state": "completed",
+        "duration_ms": 670.803
+      },
+      {
+        "name": "model",
+        "offset_ms": 8258.939,
+        "stage": "answer",
+        "model": "inkling-2-mini:26b-a5b-iq4_NL",
+        "finish_reason": "stop",
+        "state": "completed",
+        "duration_ms": 1048.701
+      }
+    ],
+    "first_text_ms": 8826.438,
+    "total_ms": 9318.463
+  }
+}

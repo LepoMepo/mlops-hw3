@@ -1,0 +1,28 @@
+[
+  {
+    "concurrency": 1,
+    "warmup_requests": 3,
+    "warmup_errors": 0,
+    "requests": 10,
+    "successes": 10,
+    "errors": 0,
+    "error_rate": 0.0,
+    "elapsed_s": 52.833,
+    "requests_per_second": 0.18928,
+    "first_text_ms": 4108.44,
+    "total_ms": 5306.12
+  },
+  {
+    "concurrency": 4,
+    "warmup_requests": 4,
+    "warmup_errors": 0,
+    "requests": 10,
+    "successes": 10,
+    "errors": 0,
+    "error_rate": 0.0,
+    "elapsed_s": 32.249,
+    "requests_per_second": 0.31009,
+    "first_text_ms": 9707.43,
+    "total_ms": 11907.85
+  }
+]

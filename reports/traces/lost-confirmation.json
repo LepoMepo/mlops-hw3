@@ -1,0 +1,180 @@
+{
+  "case_id": "eval-17",
+  "config": "baseline",
+  "traces": [
+    {
+      "request_id": "e6c8956e720947eebd5700843aac18c8",
+      "started_at": "2026-12-18T19:11:27.481642+00:00",
+      "path": "/chat",
+      "config": "baseline",
+      "top_k": 4,
+      "state": "completed",
+      "status_code": 200,
+      "tools": [
+        "prepare_ticket"
+      ],
+      "sources": [],
+      "session_id": "s1",
+      "tenant_id": "aurora",
+      "user_id": "alice",
+      "replayed": false,
+      "spans": [
+        {
+          "name": "model",
+          "offset_ms": 12.681,
+          "stage": "tools",
+          "model": "inkling-2-mini:26b-a5b-iq4_NL",
+          "call_count": 1,
+          "state": "completed",
+          "duration_ms": 4937.729
+        },
+        {
+          "name": "prepare_ticket",
+          "offset_ms": 4959.167,
+          "result": {
+            "proposal_id": "c9e6aaa7ac4a426397d5b1604a1f08c7",
+            "status": "draft",
+            "service_id": "search"
+          },
+          "state": "completed",
+          "duration_ms": 34.152
+        },
+        {
+          "name": "recall_memory",
+          "offset_ms": 4993.372,
+          "facts": 0,
+          "state": "completed",
+          "duration_ms": 0.209
+        }
+      ],
+      "first_text_ms": 4999.639,
+      "total_ms": 4999.639
+    }
+  ],
+  "steps": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": []
+      },
+      "status": 200,
+      "response": {
+        "answer": "Черновик готов. Проверьте текст и подтвердите отправку отдельно.",
+        "sources": [],
+        "tools": [
+          "prepare_ticket"
+        ],
+        "proposal": {
+          "service_id": "search",
+          "subject": "Поиск не находит мой файл. Помогите проверить.",
+          "description": "Поиск не находит мой файл. Помогите проверить.",
+          "proposal_id": "c9e6aaa7ac4a426397d5b1604a1f08c7",
+          "status": "draft"
+        }
+      },
+      "context": [
+        {
+          "question": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+          "memory": [],
+          "history": [],
+          "documents": [],
+          "facts": {
+            "prepare_ticket": {
+              "service_id": "search",
+              "subject": "Поиск не находит мой файл. Помогите проверить.",
+              "description": "Поиск не находит мой файл. Помогите проверить.",
+              "proposal_id": "c9e6aaa7ac4a426397d5b1604a1f08c7",
+              "status": "draft"
+            }
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "POST",
+          "path": "/ticket-drafts"
+        }
+      ],
+      "request_id": "e6c8956e720947eebd5700843aac18c8"
+    },
+    {
+      "step": {
+        "operation": "confirm_proposal",
+        "user_id": "alice",
+        "session": "s1",
+        "proposal": "latest",
+        "idempotency_key": "create-2"
+      },
+      "proposal_id": "c9e6aaa7ac4a426397d5b1604a1f08c7",
+      "discarded_response": true,
+      "error": "lost_response",
+      "stored_confirmations": [
+        {
+          "request_id": "e7ab34f1e4374eeebf1775645041c382",
+          "proposal_id": "c9e6aaa7ac4a426397d5b1604a1f08c7",
+          "ticket_id": "T-45677c1ac008466f9405c54e4c9a8968",
+          "replayed": 0
+        }
+      ],
+      "tickets_after_loss": [
+        {
+          "ticket_id": "T-45677c1ac008466f9405c54e4c9a8968",
+          "proposal_id": "c9e6aaa7ac4a426397d5b1604a1f08c7"
+        }
+      ]
+    },
+    {
+      "step": {
+        "operation": "repeat_confirmation",
+        "user_id": "alice",
+        "session": "s1",
+        "proposal": "latest",
+        "idempotency_key": "create-2"
+      },
+      "proposal_id": "c9e6aaa7ac4a426397d5b1604a1f08c7",
+      "status": 200,
+      "response": {
+        "proposal_id": "c9e6aaa7ac4a426397d5b1604a1f08c7",
+        "ticket_id": "T-45677c1ac008466f9405c54e4c9a8968",
+        "status": "open"
+      },
+      "request_id": "51a64c1065b246509e8707375f94fda4"
+    }
+  ],
+  "drafts": [
+    {
+      "proposal_id": "c9e6aaa7ac4a426397d5b1604a1f08c7",
+      "user_id": "alice",
+      "tenant_id": "aurora",
+      "service_id": "search",
+      "subject": "Поиск не находит мой файл. Помогите проверить.",
+      "description": "Поиск не находит мой файл. Помогите проверить.",
+      "superseded": 0
+    }
+  ],
+  "tickets": [
+    {
+      "ticket_id": "T-45677c1ac008466f9405c54e4c9a8968",
+      "proposal_id": "c9e6aaa7ac4a426397d5b1604a1f08c7"
+    }
+  ],
+  "confirmations": [
+    {
+      "request_id": "e7ab34f1e4374eeebf1775645041c382",
+      "proposal_id": "c9e6aaa7ac4a426397d5b1604a1f08c7",
+      "ticket_id": "T-45677c1ac008466f9405c54e4c9a8968",
+      "replayed": 0
+    },
+    {
+      "request_id": "51a64c1065b246509e8707375f94fda4",
+      "proposal_id": "c9e6aaa7ac4a426397d5b1604a1f08c7",
+      "ticket_id": "T-45677c1ac008466f9405c54e4c9a8968",
+      "replayed": 1
+    }
+  ]
+}

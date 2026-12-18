@@ -1,0 +1,35 @@
+{
+  "model": "inkling-2-mini:26b-a5b-iq4_NL",
+  "cases": [
+    "eval-01",
+    "eval-02",
+    "eval-03",
+    "eval-07",
+    "eval-08",
+    "eval-11",
+    "eval-13",
+    "eval-16",
+    "eval-17",
+    "eval-19",
+    "eval-21",
+    "eval-23"
+  ],
+  "configs": [
+    "baseline",
+    "candidate"
+  ],
+  "model_options": {
+    "name": "inkling-2-mini:26b-a5b-iq4_NL",
+    "temperature": 0,
+    "reasoning_effort": "none",
+    "tool_tokens": 512,
+    "answer_tokens": 1024
+  },
+  "search": {
+    "embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "chunk_size": 450,
+    "top_k": 4,
+    "pool": 8,
+    "rerank_weight": 0.25
+  }
+}

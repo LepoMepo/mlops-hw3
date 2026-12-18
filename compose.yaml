@@ -1,0 +1,79 @@
+name: nimbusdesk-hw3
+
+x-tokens: &tokens
+  NIMBUSDESK_TOKEN_ALICE: ${NIMBUSDESK_TOKEN_ALICE:-local-alice-demo}
+  NIMBUSDESK_TOKEN_ANTON: ${NIMBUSDESK_TOKEN_ANTON:-local-anton-demo}
+  NIMBUSDESK_TOKEN_BORIS: ${NIMBUSDESK_TOKEN_BORIS:-local-boris-demo}
+  NIMBUSDESK_TOKEN_OLGA: ${NIMBUSDESK_TOKEN_OLGA:-local-olga-demo}
+
+services:
+  postgres:
+    image: postgres:17.9-bookworm
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-nimbusdesk}
+      POSTGRES_USER: ${POSTGRES_USER:-nimbusdesk}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-dev-only}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  qdrant:
+    image: qdrant/qdrant:v1.20.1
+    volumes:
+      - qdrant:/qdrant/storage
+  nimbusdesk:
+    build: .
+    command: [uvicorn, 'nimbusdesk.main:app', --host, 0.0.0.0, --port, '8001']
+    environment:
+      <<: *tokens
+      NIMBUSDESK_TICKETS_DB: ${NIMBUSDESK_TICKETS_DB:-/state/tickets.sqlite3}
+    ports:
+      - '127.0.0.1:${NIMBUSDESK_PORT:-8001}:8001'
+    volumes:
+      - state:/state
+  chat:
+    build: .
+    restart: "on-failure:3"
+    command: [sh, -c, 'python -m app.knowledge && exec uvicorn app.main:app --host 0.0.0.0']
+    environment:
+      <<: *tokens
+      NIMBUSDESK_CONFIG: ${NIMBUSDESK_CONFIG:-baseline}
+      NIMBUSDESK_DATABASE_URL: ${NIMBUSDESK_DATABASE_URL:-postgresql://${POSTGRES_USER:-nimbusdesk}:${POSTGRES_PASSWORD:-local-dev-only}@postgres/${POSTGRES_DB:-nimbusdesk}}
+      NIMBUSDESK_QDRANT_URL: ${NIMBUSDESK_QDRANT_URL:-http://qdrant:6333}
+      NIMBUSDESK_URL: ${NIMBUSDESK_URL:-http://nimbusdesk:8001}
+      NIMBUSDESK_MEMORY_DB: ${NIMBUSDESK_MEMORY_DB:-/state/memory.sqlite3}
+      NIMBUSDESK_TRACE_FILE: ${NIMBUSDESK_TRACE_FILE:-/state/chat-traces.jsonl}
+      NIMBUSDESK_MODEL_CACHE: ${NIMBUSDESK_MODEL_CACHE:-/embeddings}
+      NIMBUSDESK_REQUEST_TIMEOUT: ${NIMBUSDESK_REQUEST_TIMEOUT:-275}
+      NIMBUSDESK_MAX_ACTIVE: ${NIMBUSDESK_MAX_ACTIVE:-8}
+      OLLAMA_URL: ${NIMBUSDESK_OLLAMA_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-inkling-2-mini:26b-a5b-iq4_NL}
+      OLLAMA_TIMEOUT: ${OLLAMA_TIMEOUT:-120}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+      nimbusdesk:
+        condition: service_started
+    ports:
+      - '127.0.0.1:${CHAT_PORT:-8000}:8000'
+    volumes:
+      - state:/state
+      - embeddings:/embeddings
+      - ./reports:/app/reports
+    healthcheck:
+      test: [CMD, python, -m, tools.health]
+      interval: 5s
+      timeout: 10s
+      start_period: 240s
+      retries: 12
+
+volumes:
+  postgres:
+  qdrant:
+  state:
+  embeddings:

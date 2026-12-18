@@ -1,0 +1,114 @@
+{
+  "question": "Какой у меня лимит по загрузке?",
+  "answer": "У вас тариф Team: максимальный размер одного файла — 1024 МиБ (1 ГиБ). Суммарная квота хранилища — 500 ГиБ, занято 480 ГиБ.",
+  "trace": {
+    "request_id": "a7ae5e00d7ab4d3e98f712f39d90afd9",
+    "started_at": "2026-12-18T19:55:47.073675+00:00",
+    "path": "/chat/stream",
+    "config": "baseline",
+    "top_k": 4,
+    "state": "completed",
+    "status_code": 200,
+    "tools": [
+      "get_account",
+      "search_knowledge",
+      "recall_memory"
+    ],
+    "sources": [
+      {
+        "document_id": "upload_limits",
+        "version": 2,
+        "title": "Размер загружаемого файла"
+      },
+      {
+        "document_id": "storage_quota",
+        "version": 1,
+        "title": "Квота организации"
+      }
+    ],
+    "session_id": "a7ae5e00d7ab4d3e98f712f39d90afd9",
+    "tenant_id": "aurora",
+    "user_id": "alice",
+    "replayed": false,
+    "spans": [
+      {
+        "name": "model",
+        "offset_ms": 18.593,
+        "stage": "tools",
+        "model": "inkling-2-mini:26b-a5b-iq4_NL",
+        "call_count": 2,
+        "state": "completed",
+        "duration_ms": 2020.613
+      },
+      {
+        "name": "get_account",
+        "offset_ms": 2050.029,
+        "result": {
+          "name": "Aurora",
+          "plan": "Team",
+          "region": "eu",
+          "storage_used_gib": 480,
+          "storage_limit_gib": 500
+        },
+        "state": "completed",
+        "duration_ms": 1.952
+      },
+      {
+        "name": "search_knowledge",
+        "offset_ms": 2051.989,
+        "index_version": "19cd6a19a52d4776",
+        "chunks": [
+          {
+            "document_id": "upload_limits",
+            "version": 2,
+            "chunk_id": "upload_limits:2:1",
+            "score": 0.8353,
+            "source_kind": "manual"
+          },
+          {
+            "document_id": "storage_quota",
+            "version": 1,
+            "chunk_id": "storage_quota:1:1",
+            "score": 0.5741,
+            "source_kind": "manual"
+          },
+          {
+            "document_id": "version_history",
+            "version": 1,
+            "chunk_id": "version_history:1:1",
+            "score": 0.4993,
+            "source_kind": "manual"
+          },
+          {
+            "document_id": "api_limits",
+            "version": 2,
+            "chunk_id": "api_limits:2:1",
+            "score": 0.4032,
+            "source_kind": "manual"
+          }
+        ],
+        "filtered_documents": [],
+        "state": "completed",
+        "duration_ms": 9.869
+      },
+      {
+        "name": "recall_memory",
+        "offset_ms": 2061.956,
+        "facts": 1,
+        "state": "completed",
+        "duration_ms": 11.359
+      },
+      {
+        "name": "model",
+        "offset_ms": 2074.392,
+        "stage": "answer",
+        "model": "inkling-2-mini:26b-a5b-iq4_NL",
+        "finish_reason": "stop",
+        "state": "completed",
+        "duration_ms": 2301.308
+      }
+    ],
+    "first_text_ms": 3102.931,
+    "total_ms": 4382.974
+  }
+}

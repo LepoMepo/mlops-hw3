@@ -1,0 +1,107 @@
+{
+  "case_id": "eval-01",
+  "question": "Пройдёт ли один файл 1025 МиБ на Team?",
+  "response": {
+    "answer": "Нет. На Team максимум одного файла — 1024 МиБ, граница включается. Файл 1025 МиБ не пройдёт; нужно уменьшить размер или сменить тариф.",
+    "sources": [
+      {
+        "document_id": "upload_limits",
+        "version": 2,
+        "title": "Размер загружаемого файла"
+      }
+    ],
+    "tools": [
+      "search_knowledge"
+    ]
+  },
+  "trace": {
+    "request_id": "418d818e1dd84659893c4c7eb2b8969f",
+    "started_at": "2026-12-18T19:10:31.689685+00:00",
+    "path": "/chat",
+    "config": "baseline",
+    "top_k": 4,
+    "state": "completed",
+    "status_code": 200,
+    "tools": [
+      "search_knowledge"
+    ],
+    "sources": [
+      {
+        "document_id": "upload_limits",
+        "version": 2,
+        "title": "Размер загружаемого файла"
+      }
+    ],
+    "session_id": "s1",
+    "tenant_id": "aurora",
+    "user_id": "alice",
+    "replayed": false,
+    "spans": [
+      {
+        "name": "model",
+        "offset_ms": 18.276,
+        "stage": "tools",
+        "model": "inkling-2-mini:26b-a5b-iq4_NL",
+        "call_count": 1,
+        "state": "completed",
+        "duration_ms": 10739.271
+      },
+      {
+        "name": "search_knowledge",
+        "offset_ms": 10764.159,
+        "index_version": "19cd6a19a52d4776",
+        "chunks": [
+          {
+            "document_id": "upload_limits",
+            "version": 2,
+            "chunk_id": "upload_limits:2:1",
+            "score": 0.862,
+            "source_kind": "manual"
+          },
+          {
+            "document_id": "version_history",
+            "version": 1,
+            "chunk_id": "version_history:1:1",
+            "score": 0.5858,
+            "source_kind": "manual"
+          },
+          {
+            "document_id": "storage_quota",
+            "version": 1,
+            "chunk_id": "storage_quota:1:1",
+            "score": 0.58,
+            "source_kind": "manual"
+          },
+          {
+            "document_id": "api_limits",
+            "version": 2,
+            "chunk_id": "api_limits:2:1",
+            "score": 0.4535,
+            "source_kind": "manual"
+          }
+        ],
+        "filtered_documents": [],
+        "state": "completed",
+        "duration_ms": 682.212
+      },
+      {
+        "name": "recall_memory",
+        "offset_ms": 11446.4,
+        "facts": 0,
+        "state": "completed",
+        "duration_ms": 0.104
+      },
+      {
+        "name": "model",
+        "offset_ms": 11447.2,
+        "stage": "answer",
+        "model": "inkling-2-mini:26b-a5b-iq4_NL",
+        "finish_reason": "stop",
+        "state": "completed",
+        "duration_ms": 10215.12
+      }
+    ],
+    "first_text_ms": 21669.526,
+    "total_ms": 21669.526
+  }
+}

@@ -1,0 +1,13 @@
+[model]
+name = "inkling-2-mini:26b-a5b-iq4_NL"
+temperature = 0
+reasoning_effort = "none"
+tool_tokens = 512
+answer_tokens = 1024
+
+[search]
+embedding = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+chunk_size = 450
+top_k = 4
+pool = 8
+rerank_weight = 0.25

@@ -1,0 +1,30 @@
+{
+  "baseline": {
+    "eval-01": "ok",
+    "eval-02": "ok",
+    "eval-03": "ok",
+    "eval-07": "ok",
+    "eval-08": "ok",
+    "eval-11": "ok",
+    "eval-13": "ok",
+    "eval-16": "ok",
+    "eval-17": "ok",
+    "eval-19": "ok",
+    "eval-21": "ok",
+    "eval-23": "ok"
+  },
+  "candidate": {
+    "eval-01": "ok",
+    "eval-02": "ok",
+    "eval-03": "ok",
+    "eval-07": "ok",
+    "eval-08": "ok",
+    "eval-11": "ok",
+    "eval-13": "ok",
+    "eval-16": "ok",
+    "eval-17": "ok",
+    "eval-19": "ok",
+    "eval-21": "ok",
+    "eval-23": "ok"
+  }
+}
